@@ -24,8 +24,12 @@ body:has(.cover){background:radial-gradient(ellipse at 40% 5%,#c6f4f4,transparen
 .official-entry{flex:1;display:grid;align-content:center;justify-items:center;gap:7px;padding:8px 12px max(13px,env(safe-area-inset-bottom));background:#054d44;text-align:center}
 .official-entry-label,.cover-hint{font-size:.81rem;font-weight:650;letter-spacing:.025em;color:#f1fff5}
 .cover-hint{font-size:.76rem;font-weight:500;color:#d5f4e3}
-.official-entry .enter-art{min-height:0;width:min(100%,244px);padding:0;aspect-ratio:244/48;background:transparent;border-radius:999px}
+.official-entry .enter-art{min-height:0;width:min(100%,244px);padding:0;aspect-ratio:244/48;background:transparent;border-radius:999px;position:relative;isolation:isolate;overflow:hidden;-webkit-tap-highlight-color:transparent;transition:transform .16s ease,filter .16s ease}
 .enter-art img{width:100%;height:auto;object-fit:contain}
+.enter-art::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 24%,#dfffeb30 43%,#f0fff85e 50%,#dfffeb2e 57%,transparent 76%);transform:translateX(-115%);animation:enter-sheen 3.6s ease-in-out .3s infinite}
+.official-entry .enter-art:active{transform:scale(.975);filter:brightness(1.09)}
+@keyframes enter-sheen{0%,11%{transform:translateX(-115%)}45%,100%{transform:translateX(115%)}}
+@media(prefers-reduced-motion:reduce){.enter-art::after{animation:none;display:none}.official-entry .enter-art{transition:none}.official-entry .enter-art:active{transform:none}}
 .mast{background:#639c98;color:#f6fff9}
 .mast:before{background:linear-gradient(0deg,#07463e3b,#114d4733),url('assets/mast-background-v7.webp') center bottom/cover no-repeat}
 .mast-graphic{width:100%;aspect-ratio:730/485;padding:0}
