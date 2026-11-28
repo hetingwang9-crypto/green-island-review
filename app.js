@@ -44,7 +44,7 @@ const score=()=>count()*100;
 const track=(type,stationId)=>window.GreenIslandMetrics?.track(type,stationId);
 const locked=(id)=>state.showLocks && id>4 && !state.records[id];
 function tier(n){return n===7?"绿岛王者 · 零碳先锋":n===6?"绿岛守护者 · 网络生态观察员":n>=4?"绿岛探索家 · 网络生态观察员":"绿岛体验官 · 网络生态观察员"}
-const artURL=name=>`assets/${name}-v6.webp`;
+const artURL=name=>`assets/${name}-v7.webp`;
 const img=(name,alt="",attrs="")=>`<img src="${artURL(name)}" alt="${safe(alt)}" ${attrs}>`;
 const mark=(cls="")=>`<img src="assets/mark.svg" class="${cls}" alt="">`;
 const action=(label,a,cls="primary",key="")=>`<button type="button" class="btn ${cls}" data-action="${a}">${key?icon(key):""}${label}</button>`;
@@ -52,25 +52,25 @@ const link=(label,route,cls="primary",key="")=>`<button type="button" class="btn
 const closeBtn=()=>`<button class="circle" type="button" data-action="close" aria-label="关闭">${icon("close")}</button>`;
 function nav(which){return `<nav class="nav" aria-label="主导航">${[["map","首页","map"],["me","我的","user"]].map(([i,l,k])=>`<button data-go="#${i}" ${which===i?'aria-current="page"':""}><span>${icon(k)}</span><span>${l}</span></button>`).join("")}</nav>`}
 function head(title,back="#map"){return `<header class="pagehead"><button class="circle" data-go="${back}" aria-label="返回">${icon("back")}</button><b>${title}</b><span></span></header>`}
-function mast(title,desc,end="",graphic=false){return graphic?`<header class="mast mast-graphic"><h1 class="sr">“绿岛”探索打卡</h1><img class="mast-art-title" src="assets/mast-title-v6.png" alt="生态观察手记。跟随采风路线，开启七站生态观察。"><div class="mast-date">${end}</div></header>`:`<header class="mast mast-profile"><div class="spread"><div class="row">${icon("leaf")}<div class="brand">绿岛 · 生态观察手记</div></div>${end}</div><h1 class="serif">${title}</h1><p class="mast-sub">${desc}</p></header>`}
+function mast(title,desc,end="",graphic=false){return graphic?`<header class="mast mast-graphic"><h1 class="sr">“绿岛”探索打卡</h1><img class="mast-art-title" src="assets/mast-title-v7.png" alt="生态观察手记。跟随采风路线，开启七站生态观察。"><div class="mast-date">${end}</div></header>`:`<header class="mast mast-profile"><div class="spread"><div class="row">${icon("leaf")}<div class="brand">绿岛 · 生态观察手记</div></div>${end}</div><h1 class="serif">${title}</h1><p class="mast-sub">${desc}</p></header>`}
 function meter(){return `<div class="stats"><div><p class="label">打卡进度</p><div class="metric">${count()} <small>/ 7 站</small></div><div class="rule"><span style="width:${count()/7*100}%"></span></div></div><div><p class="label">绿岛能量</p><div class="metric">${fmt(score())} <small>点</small></div></div></div>`}
 function cover(){return `<main class="screen cover official-cover" aria-label="绿岛登岛页">
  <h1 class="sr">生态文明谱新篇 · 开放自贸港｜绿岛海南生态云打卡</h1>
  <figure class="official-key-visual">
-  <div class="cover-design"><img class="cover-bg" src="assets/cover-background-v6.webp" width="1080" height="1920" fetchpriority="high" decoding="async" alt="生态文明谱新篇·开放自贸港网络主题宣传活动，2026年12月1日，海南海口。海南广电文旅中心、中国互联网发展基金会。"><img class="cover-title" src="assets/cover-title-v6.png" width="566" height="420" alt=""></div>
+  <div class="cover-design"><img class="cover-bg" src="assets/cover-background-v7.webp" width="1440" height="2560" fetchpriority="high" decoding="async" alt="生态文明谱新篇·开放自贸港网络主题宣传系列活动，2026年11月30日到12月4日。支持单位中国互联网发展基金会，制作推广单位海南广电文旅中心。"><img class="cover-title" src="assets/cover-title-v7.png" width="840" height="623" alt=""></div>
  </figure>
  <footer class="official-entry">
   <p class="official-entry-label">成为网络生态观察员 · 云端探索海南七站</p>
-  <button type="button" class="btn enter-art" data-go="#map"><img src="assets/enter-v6.png" width="244" height="48" alt="欢迎登岛"></button>
+  <button type="button" class="btn enter-art" data-go="#map"><img src="assets/enter-v7.png" width="244" height="48" alt="欢迎登岛"></button>
   <p class="cover-hint">跟随一条路线，发现海南的七种绿色</p>
  </footer>
  </main>`}
-// Coordinates measured against the supplied 390 × 413 reference with baked pins.
-const mapPins=[[290,137],[282,192],[170,269],[114,197],[101,235],[90,274],[144,314]];
-function mapPin(s){const [x,y]=mapPins[s.id-1],done=!!state.records[s.id],closed=locked(s.id);return `<button type="button" class="pin ${done?"done":closed?"locked":""}" aria-label="第${s.id}站 ${s.city} ${s.short}${done?" 已打卡":closed?" 未解锁":""}" data-action="station-${s.id}" style="--x:${100*x/390}%;--y:${100*y/413}%"><img src="assets/pin-${done?"done":s.id}-v6.png" width="21" height="21" alt=""></button>`}
+// Coordinates measured against the 1937 × 2047 numbered reference.
+const mapPins=[[1440,678],[1402,954],[841,1338],[564,978],[504,1168],[448,1361],[714,1561]];
+function mapPin(s){const [x,y]=mapPins[s.id-1],done=!!state.records[s.id],closed=locked(s.id);return `<button type="button" class="pin ${done?"done":closed?"locked":""}" aria-label="第${s.id}站 ${s.city} ${s.short}${done?" 已打卡":closed?" 未解锁":""}" data-action="station-${s.id}" style="--x:${100*x/1937}%;--y:${100*y/2047}%"><img src="assets/pin-${done?"done":s.id}-v7.png" width="21" height="21" alt=""></button>`}
 function mapView(){return `<main class="screen with-nav map-screen">${mast("“绿岛”探索打卡","跟随采风路线，开启七站生态观察。",'<span class="route-tag">11.30 — 12.04</span>',true)}
- <div class="container">${meter()}<section class="map-wrap" aria-label="海南岛活动路线示意图"><div class="map"><img class="island-art" src="assets/map-art-v6.webp" width="390" height="413" alt=""><img class="map-art-title" src="assets/map-caption-v6.png" width="206" height="51" alt="海南岛 · 生态观察打卡路线。点选站点查看详情。">${stations.map(mapPin).join("")}</div>
- <div class="legend"><span><img src="assets/pin-1-v6.png" alt="">可打卡</span><span><img src="assets/pin-done-v6.png" alt="">已打卡</span>${state.showLocks?'<span><i></i>未解锁</span>':''}</div></section>
+ <div class="container">${meter()}<section class="map-wrap" aria-label="海南岛活动路线示意图"><div class="map"><img class="island-art" src="assets/map-art-v7.webp" width="1560" height="1649" alt=""><img class="map-art-title" src="assets/map-caption-v7.png" width="206" height="50" alt="海南岛 · 生态观察打卡路线。点选站点查看详情。">${stations.map(mapPin).join("")}</div>
+ <div class="legend"><span><img src="assets/pin-available-v7.png" alt="">可打卡</span><span><img src="assets/pin-done-v7.png" alt="">已打卡</span>${state.showLocks?'<span><i></i>未解锁</span>':''}</div></section>
  <div class="route-list"><div class="spread"><h2 class="sectiontitle">生态观察路线打卡清单</h2><span class="small muted">按采风顺序</span></div>${stations.map(s=>`<button class="station-item" data-action="station-${s.id}">${img(s.asset,"",'loading="lazy"')}<span class="swords"><strong>${s.short}</strong><br><span class="small muted">第 ${s.id} 站 · ${s.city} · ${s.theme}</span></span><span class="pill ${locked(s.id)?"locked":""}">${state.records[s.id]?"已打卡":locked(s.id)?"未解锁":"可打卡"}</span></button>`).join("")}</div>
  <div class="map-poster">${action("生成打卡海报","poster","primary full","stamp")}</div>
  </div>${nav("map")}
@@ -229,20 +229,20 @@ async function drawPoster(p){
  const id=++generation;canvasBlob=null;if(canvasURL){URL.revokeObjectURL(canvasURL);canvasURL=null}
  const node=document.getElementById("poster-preview");if(!node)return;
  try{
- const bg=await asImage("assets/poster-background-v6.webp");
+ const bg=await asImage("assets/poster-background-v7.webp");
  if(id!==generation||!node.isConnected)return;
  const c=document.createElement("canvas");c.width=900;c.height=1420;const g=c.getContext("2d");
  g.drawImage(bg,0,0,900,1420);
  // The new artwork includes the sponsor marks, headline, and event credits.
  // Draw variable fields only in its spare space, without covering the artwork.
  g.textAlign="left";g.fillStyle="#006953";
- fit(g,p.nick,295,41,22);g.fillText(p.nick,447,517,295);
- g.beginPath();if(g.roundRect)g.roundRect(77,640,746,213,26);else g.rect(77,640,746,213);g.fillStyle="#f9fff4e8";g.fill();g.strokeStyle="#70bba6";g.lineWidth=2;g.stroke();
- g.fillStyle="#075840";g.font="700 33px system-ui, PingFang SC, Microsoft YaHei, sans-serif";g.fillText(`已打卡 ${p.count} / 7 站`,108,697,472);
- g.font="650 29px system-ui, PingFang SC, Microsoft YaHei, sans-serif";g.fillText(`绿岛能量 ${fmt(p.score)}`,108,744,472);
- g.fillStyle="#216359";fit(g,tier(p.count),472,23,17);g.fillText(tier(p.count),108,791,472);
- g.font="500 21px system-ui, sans-serif";g.fillText(localDate(p.time),108,826,472);
- if(shareQR){drawGreenIslandQR(g,shareQR,620,652,171);g.textAlign="center";g.font="600 17px system-ui, PingFang SC, Microsoft YaHei, sans-serif";g.fillText("扫码登岛",705,841);}
+ fit(g,p.nick,315,41,22);g.fillText(p.nick,445,477,315);
+ g.beginPath();if(g.roundRect)g.roundRect(77,618,746,213,26);else g.rect(77,618,746,213);g.fillStyle="#f9fff4e8";g.fill();g.strokeStyle="#70bba6";g.lineWidth=2;g.stroke();
+ g.fillStyle="#075840";g.font="700 33px system-ui, PingFang SC, Microsoft YaHei, sans-serif";g.fillText(`已打卡 ${p.count} / 7 站`,108,675,472);
+ g.font="650 29px system-ui, PingFang SC, Microsoft YaHei, sans-serif";g.fillText(`绿岛能量 ${fmt(p.score)}`,108,722,472);
+ g.fillStyle="#216359";fit(g,tier(p.count),472,23,17);g.fillText(tier(p.count),108,769,472);
+ g.font="500 21px system-ui, sans-serif";g.fillText(localDate(p.time),108,804,472);
+ if(shareQR){drawGreenIslandQR(g,shareQR,620,630,171);g.textAlign="center";g.font="600 17px system-ui, PingFang SC, Microsoft YaHei, sans-serif";g.fillText("扫码登岛",705,819);}
  const blob=await new Promise(res=>c.toBlob(res,"image/png"));if(!blob)throw Error();
  if(id!==generation||!node.isConnected)return;canvasBlob=blob;canvasURL=URL.createObjectURL(blob);
  if(!currentHistorical&&pendingPoster===p){pendingPoster=null;track("poster_generated")}

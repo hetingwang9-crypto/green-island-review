@@ -14,9 +14,9 @@
 .container{padding-inline:var(--page-pad)}
 body{background:radial-gradient(ellipse at 12% 0,#b7e8e9,transparent 58%),linear-gradient(145deg,#e8fbf8,#c9efec)}
 body:has(.cover){background:radial-gradient(ellipse at 40% 5%,#c6f4f4,transparent 53%),linear-gradient(150deg,#377e73,#083f37)}
-.screen:not(.official-cover){background:#b5eced url('assets/page-background-v6.webp') top center/100% auto no-repeat}
+.screen:not(.official-cover){background:#b5eced url('assets/page-background-v7.webp') top center/100% auto no-repeat}
 .official-cover{min-height:100vh;min-height:100svh;padding:0;background:#064d43}
-.official-key-visual{position:relative;margin:0;width:100%;aspect-ratio:9/16;max-height:max(400px,calc(100vh - 122px - env(safe-area-inset-bottom)));max-height:max(400px,calc(100svh - 122px - env(safe-area-inset-bottom)));flex:0 0 auto;overflow:hidden;background:#bcefeb}
+.official-key-visual{position:relative;margin:0;width:100%;aspect-ratio:9/16;max-height:max(min(151.1vw, 768px),calc(100vh - 122px - env(safe-area-inset-bottom)));max-height:max(min(151.1vw, 768px),calc(100svh - 122px - env(safe-area-inset-bottom)));flex:0 0 auto;overflow:hidden;background:#bcefeb}
 .cover-design{width:100%;aspect-ratio:9/16;position:absolute;top:0;left:0}
 .cover-bg{width:100%;height:100%;object-fit:fill}
 .cover-title{position:absolute;top:30.8854%;left:23.6111%;width:52.4074%;height:auto;object-fit:contain}
@@ -27,17 +27,17 @@ body:has(.cover){background:radial-gradient(ellipse at 40% 5%,#c6f4f4,transparen
 .official-entry .enter-art{min-height:0;width:min(100%,244px);padding:0;aspect-ratio:244/48;background:transparent;border-radius:999px}
 .enter-art img{width:100%;height:auto;object-fit:contain}
 .mast{background:#639c98;color:#f6fff9}
-.mast:before{background:linear-gradient(0deg,#07463e3b,#114d4733),url('assets/mast-background-v6.webp') center bottom/cover no-repeat}
+.mast:before{background:linear-gradient(0deg,#07463e3b,#114d4733),url('assets/mast-background-v7.webp') center bottom/cover no-repeat}
 .mast-graphic{width:100%;aspect-ratio:730/485;padding:0}
-.mast-graphic::before{background:linear-gradient(0deg,#0a403925,#0a403908),url('assets/mast-background-v6.webp') center/cover no-repeat}
+.mast-graphic::before{background:linear-gradient(0deg,#0a403925,#0a403908),url('assets/mast-background-v7.webp') center/cover no-repeat}
 .mast-art-title{position:absolute;width:55.34%;height:auto;left:.65%;bottom:12.3%;object-fit:contain}
 .mast-date{position:absolute;top:calc(12px + env(safe-area-inset-top));right:15px}
 .mast .route-tag{display:inline-block;color:#f7fff9;background:#074737ae;border-color:#ddfff5a0}
 .mast-profile{padding-top:calc(16px + env(safe-area-inset-top));padding-bottom:30px}
-.mast-profile::before{background:linear-gradient(92deg,#0a3d3ad9,#0a443d70),url('assets/mast-background-v6.webp') center 67%/cover no-repeat}
+.mast-profile::before{background:linear-gradient(92deg,#0a3d3ad9,#0a443d70),url('assets/mast-background-v7.webp') center 67%/cover no-repeat}
 .stats{background:#f8fffb;box-shadow:0 5px 16px #075f5121;z-index:1}
 .map-wrap{margin:10px calc(0px - var(--page-pad)) 0;border:0;border-radius:0;background:none;overflow:visible}
-.map{aspect-ratio:390/413;isolation:isolate}
+.map{aspect-ratio:1937/2047;isolation:isolate}
 .map>.island-art{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
 .map>.map-art-title{position:absolute;left:3.59%;top:8.72%;width:52.82%;height:auto;object-fit:contain}
 .map .pin{width:clamp(26px,9.4vw,38px);height:clamp(26px,9.4vw,38px);padding:0;border:0;background:transparent;box-shadow:none;z-index:2}
@@ -45,7 +45,7 @@ body:has(.cover){background:radial-gradient(ellipse at 40% 5%,#c6f4f4,transparen
 .map .pin img{width:21px;height:21px;object-fit:contain;max-width:none}
 .map .pin.locked img{filter:grayscale(1);opacity:.85}
 .map .pin:focus-visible{outline:2px solid #075647;outline-offset:0}
-.legend{background:transparent;border:0;margin:-2px 0 2px;color:#0d534a}
+.legend{background:linear-gradient(#65d9f0,#9be4ec);border:0;margin:-1px 0 2px;color:#0d534a}
 .legend img{width:14px;height:14px;object-fit:contain}
 .sectiontitle{color:#123f36}
 .btn.primary{color:#f0fff9;background:linear-gradient(180deg,#0e795d,#05614d)}
